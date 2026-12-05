@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="1" author="miroslav">
+        <createTable tableName="weapon">
+            <column name="id" type="INTEGER" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="TEXT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="damage_type" type="TEXT"/>
+            <column name="is_ranged" type="BOOLEAN"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="2" author="miroslav">
+        <createTable tableName="enemy_type">
+            <column name="id" type="INTEGER" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="TEXT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="defense_type" type="TEXT"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="3" author="miroslav">
+        <createTable tableName="player_profile">
+            <column name="player_id" type="INTEGER" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="player_type" type="TEXT"/>
+            <column name="avg_clear_time" type="FLOAT"/>
+            <column name="avg_damage_taken" type="FLOAT"/>
+            <column name="aggression_score" type="FLOAT"/>
+            <column name="preferred_weapon_id" type="INTEGER"/>
+            <column name="least_used_damage_type" type="TEXT"/>
+            <column name="most_died_to_enemy_type" type="INTEGER"/>
+            <column name="updated_at" type="DATETIME"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="4" author="miroslav">
+        <createTable tableName="behavior_log">
+            <column name="log_id" type="INTEGER" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="player_id" type="INTEGER"/>
+            <column name="floor" type="INTEGER"/>
+            <column name="room" type="INTEGER"/>
+            <column name="clear_time" type="FLOAT"/>
+            <column name="damage_dealt" type="INTEGER"/>
+            <column name="damage_taken" type="INTEGER"/>
+            <column name="weapon_used_id" type="INTEGER"/>
+            <column name="died" type="BOOLEAN"/>
+            <column name="created_at" type="DATETIME"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="5" author="miroslav">
+        <createTable tableName="enemy_stat">
+            <column name="stat_id" type="INTEGER" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="player_id" type="INTEGER"/>
+            <column name="enemy_type_id" type="INTEGER"/>
+            <column name="damage_to_player" type="INTEGER"/>
+            <column name="kills_by_player" type="INTEGER"/>
+            <column name="deaths_caused" type="INTEGER"/>
+            <column name="avg_time_to_kill" type="FLOAT"/>
+            <column name="encounters" type="INTEGER"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="6" author="miroslav">
+        <createTable tableName="scenario_decision">
+            <column name="decision_id" type="INTEGER" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="player_id" type="INTEGER"/>
+            <column name="floor" type="INTEGER"/>
+            <column name="room" type="INTEGER"/>
+            <column name="mob_composition" type="TEXT"/>
+            <column name="point_budget" type="INTEGER"/>
+            <column name="pressure_target" type="TEXT"/>
+            <column name="diversity_score" type="FLOAT"/>
+            <column name="created_at" type="DATETIME"/>
+        </createTable>
+    </changeSet>
+
+</databaseChangeLog>
