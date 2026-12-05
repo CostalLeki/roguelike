@@ -22,9 +22,12 @@
 
 ```text
 .
-├── game/          # проект Godot
-├── ml_service/    # Python ML-сервис
-└── docs/          # документация
+├── db/            # миграции БД (Liquibase)
+│   ├── changelog/ # changelog-файлы
+│   └── liquibase.properties
+├── docs/          # документация
+├── lib/           # JDBC-драйвер SQLite
+└── README.md
 ```
 
 ## Быстрый старт
